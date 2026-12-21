@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#004f46">
+<meta name="robots" content="noindex">
+<title>Selections &amp; Quantities · Elevation Home Services</title>
+<meta name="description" content="Pick your Elevation Home Services flooring, baseboard, casing, shoe mould and door selections, add rooms and quantities, and send them to Elevation.">
+<link rel="icon" href="assets/img/elevation-logo.webp" type="image/webp">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!--
+  Submission target (set when the form is published):
+  window.ELEVATION_SUBMIT_URL = "https://script.google.com/macros/s/.../exec";
+  Leave it unset and Submit falls back to a pre-filled email to prince@elevationhsfl.com plus Copy Summary.
+-->
+<script>window.ELEVATION_SUBMIT_URL = window.ELEVATION_SUBMIT_URL || "https://script.google.com/macros/s/AKfycbzus9Se3z7kuK7_b4M8_h1h6Ejt810BVjp-LflWQLxwP9C08uGMvTHwcRiwynAYpHJ9gg/exec";</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo" src="assets/img/elevation-logo.webp" width="240" height="240" alt="Elevation Home Services logo">
+    <div class="header-text">
+      <p class="eyebrow">Elevation Home Services</p>
+      <h1>Selections &amp; Quantities</h1>
+      <p class="subline">Showroom: <a href="https://www.google.com/maps/search/?api=1&amp;query=223+Taylor+St+Suite+122+Punta+Gorda+FL+33950" target="_blank" rel="noopener">223 Taylor St, Punta Gorda, FL 33950, Suite 122</a></p>
+      <p class="subline"><a href="tel:+12394575789">(239) 457-5789</a> <span aria-hidden="true">·</span> <a href="https://www.elevationhsfl.com" target="_blank" rel="noopener">www.elevationhsfl.com</a></p>
+    </div>
+  </div>
+  <div class="gold-rule" aria-hidden="true"></div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <nav class="tabs" id="tabs" aria-label="Categories"></nav>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" id="search" placeholder="Search by name, code or collection" aria-label="Search selections" autocomplete="off" enterkeyhint="search">
+  </div>
+</div>
+
+<main id="catalog" class="catalog">
+  <p class="intro">Tap <strong>+ Add</strong> on anything you like, choose the room and quantity, then review and send your list to Elevation. You can add the same item to several rooms.</p>
+  <div id="sections"></div>
+  <p id="no-results" class="no-results" hidden>No selections match your search.</p>
+
+  <footer class="site-footer">
+    <img src="assets/img/elevation-logo.webp" width="240" height="240" alt="" loading="lazy">
+    <p class="footer-name">Elevation Home Services</p>
+    <p>Showroom: 223 Taylor St, Punta Gorda, FL 33950, Suite 122</p>
+    <p><a href="tel:+12394575789">(239) 457-5789</a> · <a href="mailto:prince@elevationhsfl.com">prince@elevationhsfl.com</a></p>
+    <p><a href="https://www.elevationhsfl.com" target="_blank" rel="noopener">www.elevationhsfl.com</a></p>
+    <p class="fine">Printed colors may vary; confirm with a physical sample.</p>
+  </footer>
+</main>
+
+<div class="bottom-bar" id="bottom-bar" role="region" aria-label="Your selections">
+  <div class="bottom-inner">
+    <div class="bottom-count">
+      <span class="bc-main" id="bc-main">0 selections</span>
+      <span class="bc-sub" id="bc-sub">Tap + Add to start your list</span>
+    </div>
+    <button type="button" class="btn btn-gold" id="btn-review">Review &amp; Submit <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<!-- Add Selection bottom sheet -->
+<div class="overlay" id="sheet-overlay" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheet-title">Add Selection</h2>
+    <button type="button" class="icon-btn" id="sheet-close" aria-label="Close">✕</button>
+  </div>
+  <form id="sheet-form" class="sheet-body" novalidate>
+    <div class="sheet-product">
+      <div class="sheet-img" id="sheet-img-wrap"><img id="sheet-img" alt=""></div>
+      <div class="sheet-pinfo">
+        <p class="sheet-cat" id="sheet-cat"></p>
+        <p class="sheet-name" id="sheet-name"></p>
+        <p class="sheet-spec" id="sheet-spec"></p>
+        <img class="sheet-swatch" id="sheet-swatch" alt="" hidden>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="f-room">Room</label>
+      <select id="f-room"></select>
+      <input type="text" id="f-room-custom" placeholder="Type the room name" aria-label="Custom room name" hidden maxlength="60">
+    </div>
+
+    <div class="field-row">
+      <div class="field field-qty">
+        <label for="f-qty">Quantity</label>
+        <div class="stepper">
+          <button type="button" class="step" id="qty-minus" aria-label="Decrease quantity">−</button>
+          <input type="text" inputmode="decimal" id="f-qty" autocomplete="off">
+          <button type="button" class="step" id="qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="field field-unit">
+        <label for="f-unit">Unit</label>
+        <select id="f-unit"></select>
+      </div>
+    </div>
+    <p class="hint" id="qty-hint"></p>
+
+    <fieldset class="field door-opts" id="door-opts" hidden>
+      <legend>Door options</legend>
+      <div class="seg" id="core-seg" role="radiogroup" aria-label="Door core">
+        <button type="button" class="seg-btn" data-core="Solid Core" role="radio" aria-checked="false">Solid Core</button>
+        <button type="button" class="seg-btn" data-core="Hollow Core" role="radio" aria-checked="false">Hollow Core</button>
+        <button type="button" class="seg-btn" data-core="" role="radio" aria-checked="true">Not sure</button>
+      </div>
+      <label for="f-size" class="sub-label">Size / swing notes <span class="opt">(optional)</span></label>
+      <input type="text" id="f-size" placeholder='e.g. 32" RH' maxlength="80" autocomplete="off">
+      <label class="check" id="bifold-wrap" hidden>
+        <input type="checkbox" id="f-bifold">
+        <span>Bifold Door</span>
+      </label>
+    </fieldset>
+
+    <div class="field">
+      <label for="f-notes">Notes <span class="opt">(optional)</span></label>
+      <textarea id="f-notes" rows="2" placeholder="Anything we should know about this selection" maxlength="300"></textarea>
+    </div>
+
+    <p class="form-error" id="sheet-error" hidden></p>
+    <button type="submit" class="btn btn-green btn-block" id="sheet-add">Add to My Selections</button>
+    <button type="button" class="btn btn-link btn-block" id="sheet-another" hidden>Add this item to another room</button>
+  </form>
+</section>
+
+<!-- Review & Submit -->
+<section class="review" id="review" role="dialog" aria-modal="true" aria-labelledby="review-title" hidden>
+  <div class="review-top">
+    <button type="button" class="back-btn" id="review-back"><span aria-hidden="true">←</span> Back to selections</button>
+    <h2 id="review-title">Review &amp; Submit</h2>
+  </div>
+  <div class="review-body">
+    <div class="review-summary" id="review-summary"></div>
+    <div id="review-list" class="review-list"></div>
+    <button type="button" class="btn btn-outline btn-block" id="btn-add-more">+ Add more selections</button>
+
+    <form id="contact-form" class="contact" novalidate>
+      <h3>Who is submitting?</h3>
+      <div class="seg seg-wide" id="who-seg" role="radiogroup" aria-label="Who is submitting">
+        <button type="button" class="seg-btn active" data-who="Customer" role="radio" aria-checked="true">Customer</button>
+        <button type="button" class="seg-btn" data-who="Sales Rep" role="radio" aria-checked="false">Sales Rep</button>
+      </div>
+
+      <div class="field" id="rep-wrap" hidden>
+        <label for="c-rep">Rep Name</label>
+        <input type="text" id="c-rep" autocomplete="name" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="c-name">Customer / Job Name</label>
+        <input type="text" id="c-name" autocomplete="name" maxlength="100">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="c-phone">Phone</label>
+          <input type="tel" id="c-phone" autocomplete="tel" inputmode="tel" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" autocomplete="email" inputmode="email" maxlength="120">
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-address">Project Address</label>
+        <input type="text" id="c-address" autocomplete="street-address" maxlength="160">
+      </div>
+      <div class="field">
+        <label for="c-notes">General Notes <span class="opt">(optional)</span></label>
+        <textarea id="c-notes" rows="3" maxlength="1000" placeholder="Timing, questions, or anything else"></textarea>
+      </div>
+
+      <p class="form-error" id="contact-error" hidden></p>
+      <button type="submit" class="btn btn-green btn-block btn-lg" id="btn-submit">Submit Selections</button>
+      <button type="button" class="btn btn-outline btn-block" id="btn-copy">Copy Summary</button>
+      <p class="fine center">Elevation will confirm availability and follow up with you.</p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="done-mark" aria-hidden="true">✓</div>
+      <h3 id="done-title">Thank you!</h3>
+      <p id="done-text"></p>
+      <a class="btn btn-green btn-block" id="done-mail" hidden>Open email to send</a>
+      <button type="button" class="btn btn-outline btn-block" id="done-copy">Copy Summary</button>
+      <button type="button" class="btn btn-link btn-block" id="done-back">Back to selections</button>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
